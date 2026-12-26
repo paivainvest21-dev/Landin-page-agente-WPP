@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaivaDev | Apps e Automações de IA para WhatsApp</title>
+  <meta name="description" content="Venda e automação no piloto automático. Assistente de agendamento WhatsApp integrado ao Google Calendar e Gmail, apps práticos e landing pages de alta conversão por PaivaDev." />
+  <meta property="og:title" content="PaivaDev | Apps e Automações de IA" />
+  <meta property="og:description" content="Assistente de agendamento WhatsApp com IA, Google Calendar e Gmail. Pronto para rodar e disponível na Cakto." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="image.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#090b0f',
+            surface: '#11151c',
+            border: '#1f2633',
+            accent: '#22c55e',
+            aiCyan: '#00A1B3',
+            aiCoral: '#E45764',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-bg text-slate-100 font-sans antialiased selection:bg-accent/30 selection:text-white">
+  <!-- Background Grid -->
+  <div class="fixed inset-0 bg-grid pointer-events-none opacity-40 z-0"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <img src="logodev.png" alt="PAIVA DEV" class="h-8 w-auto object-contain" />
+      </a>
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#produto" class="hover:text-white transition">Produto</a>
+        <a href="#fluxo" class="hover:text-white transition">Como Funciona</a>
+        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+        <a href="#stack" class="hover:text-white transition">Stack</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+      <a href="https://pay.cakto.com.br/msnnimd_1524591" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-green-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-accent/20">
+        Ver na Cakto
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-surface text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#00A1B3] to-[#E45764] animate-pulse"></span>
+            <span class="bg-gradient-to-r from-[#00A1B3] to-[#E45764] bg-clip-text text-transparent font-semibold">Módulo IA • WhatsApp + n8n</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            Automações e Apps prontos para <span class="text-accent">vender e agendar</span> no WhatsApp.
+          </h1>
+
+         <p class="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-2xl">
+  Atendimento ágil que qualifica e filtra leads no WhatsApp com conversa natural, consulta sua agenda real no <strong>Google Calendar</strong>, agenda horarios conforme disponibilidade real e dispara confirmação por <strong>E-mail</strong> sem perder clientes por demora, sem respostas inventadas e pronto para importar e configurar.
+</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="https://pay.cakto.com.br/msnnimd_1524591" target="_blank" rel="noopener noreferrer"
+               class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-green-400 text-slate-950 font-bold text-base transition shadow-xl shadow-accent/25">
+              Comprar na Cakto
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <button type="button" id="openModalBtn"
+               class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-slate-800 border border-border text-white font-semibold text-base transition">
+              Ver fluxo do assistente
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-2">
+            <span>✓ Fuso horario de Brasilia</span>
+            <span>✓ Memória observacional</span>
+            <span>✓ Pronto para configurar</span>
+          </div>
+        </div>
+
+        <!-- Hero Card / Mockup -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-border bg-surface/90 p-5 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center gap-3 pb-4 border-b border-border">
+              <img src="perfilhub.png" alt="PaivaDev - Criador" class="w-11 h-11 rounded-full object-contain border border-accent/60 bg-slate-800"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-11 h-11 rounded-full bg-accent/20 border border-accent/60 items-center justify-center font-mono font-bold text-accent">P</div>
+              <div>
+                <p class="font-semibold text-sm text-white">Assistente de Agendamento</p>
+                <p class="text-xs text-accent flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Online no WhatsApp</p>
+              </div>
+              <span class="ml-auto text-[10px] font-mono px-2 py-0.5 rounded bg-gradient-to-r from-[#00A1B3]/20 to-[#E45764]/20 border border-white/10 text-slate-200">IA</span>
+            </div>
+
+            <div class="space-y-3 py-5 text-sm">
+              <div class="bg-slate-800/80 border border-border rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[88%] text-slate-200">
+                Olá! Como posso te ajudar hoje? 😊
+              </div>
+              <div class="bg-accent/15 border border-accent/30 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[88%] ml-auto text-slate-100">
+                Quero agendar uma avaliação para amanhã de manhã.
+              </div>
+              <div class="bg-slate-800/80 border border-border rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[92%] text-slate-200">
+                Perfeito! Consultei a agenda e tenho livre às <strong>09:00</strong> ou <strong>10:30</strong>. Qual prefere?
+              </div>
+              <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono pt-1">
+                <span class="px-2 py-0.5 rounded bg-bg border border-border">google_calendar_availability</span>
+                <span class="px-2 py-0.5 rounded bg-bg border border-border">Gmail</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product -->
+    <section id="produto" class="border-y border-border bg-surface/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-accent">Produto em destaque</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2">Assistente de Agendamento WhatsApp</h2>
+            <p class="text-slate-300 mt-4 leading-relaxed">
+              Um agente de atendimento direto e natural que qualifica leads em mensagens curtas (2 a 3 frases), consulta horários reais no <strong>Google Calendar</strong> (<code class="text-xs bg-bg px-1.5 py-0.5 rounded border border-border">(horário de Brasília)</code>), convida o cliente para o evento e envia a confirmação por<strong> E-mail </strong>pronto para você importar e vender mais..
+            </p>
+            <ul class="mt-6 space-y-3 text-slate-200 text-sm">
+              <li class="flex items-start gap-3"><span class="text-accent font-bold">✓</span> <span><strong>Zero respostas inventadas:</strong> campos como <code class="text-xs bg-bg px-1 py-0.5 rounded border border-border">[a definir]</code> impedem que a IA chute preços, prazos ou regras do seu negócio e são tratados com segurança.</span></li>
+              <li class="flex items-start gap-3"><span class="text-accent font-bold">✓</span> <span><strong>Memória de contexto (n8n):</strong> lembra o que já foi conversado para não repetir perguntas nem cansar o lead.</span></li>
+              <li class="flex items-start gap-3"><span class="text-accent font-bold">✓</span> <span><strong>Datas sempre certas:</strong> interpreta "amanhã", "segunda" e dias da semana com base na data real, sem conflitos na agenda.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-border bg-bg shadow-2xl">
+            <img
+              src="image.jpeg"
+              alt="Arte de marca PaivaDev"
+              class="w-full h-80 object-cover object-top"
+              onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'p-10 text-center text-slate-400 font-mono text-sm', textContent: 'Coloque image.jpeg na mesma pasta para exibir o banner da marca.' }))"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Flow -->
+    <section id="fluxo" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Arquitetura do Agente</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Como funciona em 5 etapas</h2>
+        <p class="text-slate-400 mt-3">Clique em cada passo para ver o que o assistente executa e os campos personalizáveis.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Etapas do fluxo">
+        <button type="button" class="flow-tab active px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-surface transition" data-step="1" role="tab" aria-selected="true">1. Boas-vindas</button>
+        <button type="button" class="flow-tab px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-surface transition" data-step="2" role="tab" aria-selected="false">2. Qualificação</button>
+        <button type="button" class="flow-tab px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-surface transition" data-step="3" role="tab" aria-selected="false">3. Convite</button>
+        <button type="button" class="flow-tab px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-surface transition" data-step="4" role="tab" aria-selected="false">4. Coleta</button>
+        <button type="button" class="flow-tab px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-surface transition" data-step="5" role="tab" aria-selected="false">5. Agendamento & E-mail</button>
+      </div>
+
+      <div id="flowPanel" class="rounded-2xl border border-border bg-surface p-6 sm:p-8 max-w-3xl mx-auto shadow-xl">
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-white">1. Boas-vindas</h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Recepciona o lead em mensagens curtas e naturais, identificando o objetivo logo no início.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-bg border border-border text-accent">[Nome da empresa]</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-bg border border-border text-accent">[Saudação]</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-bg border border-border text-accent">[Tom de voz]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalogo" class="border-y border-border bg-surface/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-accent">Catálogo</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2">Apps e Projetos PaivaDev</h2>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <article class="rounded-2xl border border-accent/60 bg-surface p-6 flex flex-col shadow-lg shadow-accent/5">
+            <span class="self-start text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#00A1B3] to-[#E45764] text-white font-semibold mb-4">PRINCIPAL</span>
+            <h3 class="font-bold text-lg">Assistente de Agendamento WhatsApp</h3>
+            <p class="text-sm text-slate-400 mt-2 flex-1">JSON pronto para n8n com Google Calendar, Gmail e memória observacional.</p>
+            <a href="https://pay.cakto.com.br/msnnimd_1524591" target="_blank" rel="noopener noreferrer"
+               class="mt-6 w-full text-center py-2.5 rounded-lg bg-accent hover:bg-green-400 text-slate-950 font-bold text-sm transition">
+              Comprar na Cakto
+            </a>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-2xl border border-border bg-surface p-6 flex flex-col hover:border-slate-600 transition">
+            <span class="self-start text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-bg border border-border text-slate-300 mb-4">SOB DEMANDA</span>
+            <h3 class="font-bold text-lg">Landing Pages de Alta Conversão</h3>
+            <p class="text-sm text-slate-400 mt-2 flex-1">Páginas rápidas no celular, botão direto para WhatsApp e visual profissional.</p>
+            <a href="https://wa.me/5571991954226?text=Ol%C3%A1%20Paiva%2C%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer"
+               class="mt-6 w-full text-center py-2.5 rounded-lg bg-bg hover:bg-slate-800 border border-border text-white font-semibold text-sm transition">
+              Solicitar Orçamento
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack & Security -->
+    <section id="stack" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Tecnologia & Defesa</span>
+        <h2 class="text-3xl font-bold mt-2">Stack & Boas Práticas de Segurança</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">HTML5</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">CSS3 / Tailwind</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">JavaScript</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">Git & GitHub</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">Python</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">n8n</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">Google Calendar API</span>
+        <span class="px-4 py-2 rounded-xl border border-border bg-surface text-sm font-mono">Gmail API</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-border bg-surface/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20">
+        <div class="text-center mb-12">
+          <span class="text-xs font-mono uppercase tracking-widest text-accent">Dúvidas frequentes</span>
+          <h2 class="text-3xl font-bold mt-2">FAQ</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-xl border border-border bg-surface overflow-hidden">
+            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold" aria-expanded="false">
+              <span>Como funciona a entrega na Cakto?</span>
+              <span class="faq-icon text-accent font-mono text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-300">
+              Após a confirmação do pagamento na Cakto, você recebe acesso imediato por e-mail ao fluxo pronto e ao passo a passo de importação no n8n.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-border bg-surface overflow-hidden">
+            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold" aria-expanded="false">
+              <span>O assistente escolhe horários automaticamente?</span>
+              <span class="faq-icon text-accent font-mono text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-300">
+             Não, o controle é total. O assistente consulta a sua agenda em tempo real (no horário de Brasília) e sugere de 2 a 3 horários livres para que o cliente escolha o melhor.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-border bg-surface overflow-hidden">
+            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold" aria-expanded="false">
+              <span>Posso personalizar os campos do meu negócio?</span>
+              <span class="faq-icon text-accent font-mono text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-300">
+              Sim!. Os campos marcados como <code class="text-xs bg-bg px-1 py-0.5 rounded border border-border">[a definir]</code> foram pensados para você adaptar facilmente ao seu negócio — como nome da empresa, serviços, valores e regras de atendimento
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <div class="rounded-3xl border border-accent/40 bg-surface p-10 shadow-2xl">
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Pronto para automatizar o atendimento?</h2>
+        <p class="text-slate-300 mt-3 max-w-2xl mx-auto">
+          Acede ao checkout seguro na Cakto e começa a usar o fluxo integrado com Google Calendar e Gmail.
+        </p>
+        <a href="https://pay.cakto.com.br/msnnimd_1524591" target="_blank" rel="noopener noreferrer"
+           class="mt-6 inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-accent hover:bg-green-400 text-slate-950 font-bold text-base transition">
+          Ir para o Checkout na Cakto
+        </a>
+      </div>
+    </section>
+  </main>
+  </section>
+  </main>
+
+  <!-- Footer / Assinatura -->
+  <footer class="relative z-10 border-t border-border bg-surface/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="logodev.png" alt="PaivaDev" class="h-6 w-auto object-contain opacity-90" />
+        <span>© 2026 <strong class="text-slate-200 font-semibold">PaivaDev</strong> — Automações, IA &amp; Landing Pages.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://pay.cakto.com.br/msnnimd_1524591" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
+          Checkout Cakto
+        </a>
+        <a href="https://wa.me/5571991954226?text=Ol%C3%A1%20Paiva%2C%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="archModal" ...>
+
+  <!-- Modal -->
+<div id="archModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div class="w-full max-w-3xl rounded-2xl border border-border bg-surface p-6 shadow-2xl space-y-4">
+    <div class="flex items-center justify-between border-b border-border pb-3">
+      <h3 class="text-lg font-bold text-white">Fluxo / Estrutura do Assistente</h3>
+      <button type="button" id="closeModalBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+    </div>
+
+    <div class="rounded-xl bg-bg border border-border p-3 overflow-hidden">
+      <img
+        src="assets/fluxo.jpeg"
+        alt="Fluxo do assistente de agendamento no WhatsApp com n8n, Google Calendar e Gmail"
+        class="w-full h-auto max-h-[70vh] object-contain rounded-lg mx-auto"
+      />
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <a
+        href="assets/fluxo.jpeg"
+        target="_blank"
+        rel="noopener"
+        class="px-4 py-2 rounded-lg bg-accent hover:bg-green-400 text-slate-950 font-semibold text-sm transition"
+      >
+        Abrir em tela cheia
+      </a>
+      <button type="button" id="closeModalBtn2" class="px-4 py-2 rounded-lg bg-bg hover:bg-slate-800 border border-border text-white text-sm transition">
+        Fechar
+      </button>
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
